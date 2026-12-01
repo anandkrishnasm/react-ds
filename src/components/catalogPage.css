@@ -1,0 +1,125 @@
+.catalog-page-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  padding: 36px 44px 64px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(229, 9, 20, 0.12), transparent 45%),
+    var(--bg-primary);
+}
+
+.catalog-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 32px;
+  animation: fadeSlideUp 0.35s ease-out both;
+}
+
+.catalog-page-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.catalog-page-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-primary-hover);
+  margin-bottom: 6px;
+}
+
+.catalog-page-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.catalog-page-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  margin-top: 6px;
+  max-width: 60ch;
+}
+
+.catalog-page-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.catalog-genre-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.catalog-count {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  gap: 22px;
+}
+
+.catalog-grid .movie-card {
+  flex: initial;
+  width: 100%;
+}
+
+.movie-card__rank {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px var(--accent-glow);
+}
+
+.catalog-empty {
+  padding: 56px 24px;
+  border-radius: var(--radius-xl);
+  border: 1px dashed var(--border-medium);
+  background: rgba(255, 255, 255, 0.02);
+  text-align: center;
+}
+
+.catalog-empty__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.catalog-empty__desc {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 768px) {
+  .catalog-page-main {
+    margin-left: 0;
+    padding: 22px 18px 92px;
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+  }
+}

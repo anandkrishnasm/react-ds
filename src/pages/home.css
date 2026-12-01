@@ -1,63 +1,266 @@
-.netfilx{
-    background-color: #000000;
-    height: 100vh;
-    display: flex;
+.app-layout {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  display: flex;
 }
-.sidebar{
-    justify-content: center;
-    height: 100vh;
-    width: 5%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8%;
-    position: fixed;
-    background-color: #000;
-}
-.sidebar :hover{
-    background-color: rgba(255, 5, 5, 0.674);
-}
-.main{
-    display: block;
-    width: 95%;
-    margin-left: 60px;
-}
-.hero{
-    display: block;
-    gap: 14px;
-    padding-top: 120px;
-    color: white;
-    background: linear-gradient(to top right, rgba(0,0,0,1.0),rgba(0,0,0,0.1)) , url("../assets/khalifa.jpg");
-    background-size: cover;
-}
-.hero img{
-    height: 200px;
-}
-.h-button{
-    display: flex;
-    justify-content: left;
-    align-items: center;
-    gap: 14px;
-}
-.b1{
-    color: white;
-    background-color: red;
-    font-size: 15px;
-    border-radius: 20px;
-    border: none;
-    padding: 12px;
-    width: 110px;
 
+.home-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
 }
-.b2{
-    color: #000;
-    background-color: white;
-    font-size: 15px;
-    border-radius: 20px;
-    border: none;
-    padding: 12px;
-    width: 160px;
+
+/* Top floating bar over hero */
+.home-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 40px;
+  background: linear-gradient(180deg, rgba(7, 8, 12, 0.9) 0%, rgba(7, 8, 12, 0) 100%);
+  pointer-events: none;
 }
-.h1{
-    color:white
+
+.home-topbar > * {
+  pointer-events: auto;
+}
+
+.home-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(14, 16, 23, 0.72);
+  backdrop-filter: blur(12px);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition-fast), background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.filter-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+.filter-pill--active {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
+}
+
+.home-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(14, 16, 23, 0.8);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  width: 260px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+    width var(--transition-smooth);
+}
+
+.search-box:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.18);
+  width: 300px;
+}
+
+.search-box__icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.search-box__input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+
+.search-box__input:focus {
+  outline: none;
+}
+
+.search-box__input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-box__clear {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+.search-box__clear:hover {
+  color: var(--text-primary);
+}
+
+.topbar-auth-btn {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+/* Hero Banner */
+.hero {
+  position: relative;
+  margin-top: -72px;
+  min-height: 560px;
+  padding: 132px 40px 68px;
+  display: flex;
+  align-items: flex-end;
+  background:
+    linear-gradient(90deg, rgba(7, 8, 12, 0.96) 0%, rgba(7, 8, 12, 0.72) 48%, rgba(7, 8, 12, 0.25) 100%),
+    linear-gradient(180deg, rgba(7, 8, 12, 0.25) 0%, rgba(7, 8, 12, 0.4) 55%, var(--bg-primary) 100%),
+    url("../assets/khalifa.jpg");
+  background-size: cover;
+  background-position: center 20%;
+}
+
+.hero-content {
+  max-width: 620px;
+  animation: fadeSlideUp 0.45s ease-out both;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(229, 9, 20, 0.18);
+  border: 1px solid rgba(229, 9, 20, 0.42);
+  color: #fecaca;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero-title-logo {
+  display: block;
+  max-width: 360px;
+  width: 100%;
+  height: auto;
+  max-height: 155px;
+  object-fit: contain;
+  object-position: left;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65));
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hero-badge--rating {
+  color: var(--accent-gold);
+  border-color: rgba(245, 197, 24, 0.32);
+  background: rgba(245, 197, 24, 0.1);
+}
+
+.hero-desc {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin-bottom: 26px;
+  max-width: 56ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Catalog Section */
+.catalog-area {
+  padding: 12px 40px 56px;
+}
+
+@media (max-width: 768px) {
+  .home-main {
+    margin-left: 0;
+    padding-bottom: 76px;
+  }
+
+  .home-topbar {
+    padding: 14px 18px;
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .search-box:focus-within {
+    width: 100%;
+  }
+
+  .home-topbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero {
+    min-height: 480px;
+    padding: 140px 18px 44px;
+    margin-top: -110px;
+  }
+
+  .hero-title-logo {
+    max-width: 240px;
+    max-height: 110px;
+  }
+
+  .catalog-area {
+    padding: 8px 18px 36px;
+  }
 }
